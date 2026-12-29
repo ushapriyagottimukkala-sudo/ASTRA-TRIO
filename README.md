@@ -1,4 +1,5 @@
 # ASTRA-TRIO
+<<<<<<< HEAD
 
 > **Discover. Understand. Stay Ahead.**  
 > An AI-powered personalized information platform featuring a polished HTML/CSS/JS SaaS dashboard and a scalable Node.js + Express backend scaffold.
@@ -138,3 +139,6 @@ If no key is set or the provider fails, the assistant shows an honest error mess
 - Plug in Gemini / OpenAI / local Ollama inside `backend/services/assistantService.js`.
 - Persist user accounts, bookmarks, and feedback in SQLite, PostgreSQL, or MongoDB.
 - Add push/email digest scheduling for Instant AI Updates.
+=======
+An AI-powered personalised information platform
+>>>>>>> c7d594b3321ecfb8b555c95ca4a1bf1243795b84
