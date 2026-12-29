@@ -39,7 +39,7 @@ app.get('*', (req, res) => {
 
 app.use(errorHandler);
 
-app.listen(env.port, () => {
+app.listen(env.port, '0.0.0.0', () => {
   console.log(`ASTRA-TRIO running at http://localhost:${env.port}`);
   console.log(`API health check:   http://localhost:${env.port}/api/health`);
 });
