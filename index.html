@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ASTRA-TRIO — AI-powered personalized information platform. Discover. Understand. Stay Ahead." />
+  <title>ASTRA-TRIO — Discover. Understand. Stay Ahead.</title>
+
+  <!-- Inline theme bootstrap to prevent flash of wrong theme -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('astra-trio.theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- Optional web fonts with clean system fallbacks for offline use -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/views.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell" id="app-shell">
+    <!-- Mobile sidebar backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <a href="#/overview" class="brand-link" data-nav="overview">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="astraGrad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#D9483B" />
+                  <stop offset="0.52" stop-color="#E07A18" />
+                  <stop offset="1" stop-color="#BE185D" />
+                </linearGradient>
+              </defs>
+              <rect width="32" height="32" rx="9" fill="url(#astraGrad)" />
+              <path d="M16 6.5L18.7 13.3L25.5 16L18.7 18.7L16 25.5L13.3 18.7L6.5 16L13.3 13.3L16 6.5Z" fill="#fff" />
+              <circle cx="22.8" cy="9.2" r="1.6" fill="#FDE68A" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">ASTRA-TRIO</span>
+            <span class="brand-tagline">Discover · Understand · Ahead</span>
+          </span>
+        </a>
+        <button
+          type="button"
+          class="icon-btn sidebar-close-btn"
+          id="sidebar-close-btn"
+          aria-label="Close navigation menu"
+        >
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <span class="nav-section-label">Workspace</span>
+          <ul class="nav-list">
+            <li>
+              <a href="#/overview" class="nav-item" data-nav="overview">
+                <span class="nav-icon" data-icon="layout"></span>
+                <span class="nav-label">Overview</span>
+              </a>
+            </li>
+            <li>
+              <a href="#/feed" class="nav-item" data-nav="feed">
+                <span class="nav-icon" data-icon="sparkles"></span>
+                <span class="nav-label">Personalized Feed</span>
+                <span class="nav-badge nav-badge--subtle" id="nav-saved-count" title="Saved items">0</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <span class="nav-section-label">Intelligence</span>
+          <ul class="nav-list">
+            <li>
+              <a href="#/news" class="nav-item" data-nav="news">
+                <span class="nav-icon" data-icon="newspaper"></span>
+                <span class="nav-label">News Genie</span>
+              </a>
+            </li>
+            <li>
+              <a href="#/assistant" class="nav-item" data-nav="assistant">
+                <span class="nav-icon" data-icon="message"></span>
+                <span class="nav-label">AI Assistant</span>
+                <span class="nav-dot" title="AI text chat ready"></span>
+              </a>
+            </li>
+            <li>
+              <a href="#/trends" class="nav-item" data-nav="trends">
+                <span class="nav-icon" data-icon="trending"></span>
+                <span class="nav-label">AI Trend Tracker</span>
+              </a>
+            </li>
+            <li>
+              <a href="#/updates" class="nav-item" data-nav="updates">
+                <span class="nav-icon" data-icon="zap"></span>
+                <span class="nav-label">Instant Updates</span>
+                <span class="nav-badge" id="nav-unread-count" title="Unread updates">0</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-card" id="sidebar-status-card">
+          <div class="status-card-header">
+            <span class="status-indicator status-indicator--demo" id="sidebar-status-dot"></span>
+            <span class="status-card-title" id="sidebar-status-title">Demo Data Mode</span>
+          </div>
+          <p class="status-card-desc" id="sidebar-status-desc">
+            Showing clearly labeled sample data. Connect Express or toggle live public trends.
+          </p>
+          <button type="button" class="btn btn-secondary btn-xs btn-block" id="btn-open-data-info">
+            Data sources
+          </button>
+        </div>
+
+        <div class="sidebar-actions">
+          <button type="button" class="sidebar-action-btn" id="btn-open-feedback">
+            <span data-icon="message"></span>
+            <span>Send Feedback</span>
+          </button>
+          <button
+            type="button"
+            class="icon-btn"
+            id="sidebar-theme-toggle"
+            aria-label="Toggle light or dark theme"
+            title="Toggle theme"
+          >
+            <span data-icon="moon" id="sidebar-theme-icon"></span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="main-column">
+      <!-- Sticky Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="icon-btn menu-toggle-btn"
+            id="menu-toggle-btn"
+            aria-label="Open navigation menu"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <span data-icon="menu"></span>
+          </button>
+          <div class="topbar-heading">
+            <h1 class="topbar-title" id="topbar-title">Overview</h1>
+            <p class="topbar-subtitle" id="topbar-subtitle">Discover. Understand. Stay Ahead.</p>
+          </div>
+        </div>
+
+        <div class="topbar-center">
+          <div class="global-search" role="search">
+            <span class="global-search-icon" data-icon="search"></span>
+            <input
+              type="search"
+              id="global-search-input"
+              class="global-search-input"
+              placeholder="Search news, trends, updates..."
+              aria-label="Search across ASTRA-TRIO"
+              autocomplete="off"
+            />
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button
+            type="button"
+            class="data-mode-pill data-mode-pill--demo"
+            id="topbar-mode-pill"
+            title="View active data source details"
+          >
+            <span class="pill-dot"></span>
+            <span id="topbar-mode-label">Demo Data</span>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn topbar-action-btn"
+            id="btn-refresh-view"
+            aria-label="Refresh current view"
+            title="Refresh data"
+          >
+            <span data-icon="refresh"></span>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn topbar-action-btn"
+            id="topbar-theme-toggle"
+            aria-label="Toggle theme"
+            title="Toggle light/dark theme"
+          >
+            <span data-icon="moon" id="topbar-theme-icon"></span>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn topbar-action-btn notification-btn"
+            id="btn-quick-updates"
+            aria-label="Open Instant AI Updates"
+            title="Instant AI Updates"
+          >
+            <span data-icon="bell"></span>
+            <span class="notif-count" id="topbar-unread-dot" hidden></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Subtle Transparency Banner (dismissible per session) -->
+      <div class="demo-banner" id="demo-banner" role="status">
+        <div class="demo-banner-content">
+          <span class="badge badge--demo">Demo Mode</span>
+          <span>
+            Curated sample articles, updates, and local assistant replies are shown for preview — no invented live claims and zero exposed API keys.
+            <button type="button" class="inline-link" id="banner-try-live-trends">Try live public Hacker News trends →</button>
+          </span>
+        </div>
+        <button type="button" class="icon-btn icon-btn--xs" id="btn-dismiss-banner" aria-label="Dismiss demo notice">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <!-- Active View Container -->
+      <main class="main-content" id="main-content" tabindex="-1">
+        <div class="view-container" id="view-container"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-over Detail Drawer -->
+  <div class="drawer-overlay" id="drawer-overlay" hidden>
+    <aside class="drawer" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-header">
+        <div>
+          <p class="drawer-kicker" id="drawer-kicker">Details</p>
+          <h2 class="drawer-title" id="drawer-title">Topic Details</h2>
+        </div>
+        <button type="button" class="icon-btn" id="drawer-close-btn" aria-label="Close drawer">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div class="modal-overlay" id="modal-overlay" hidden>
+    <div class="modal" id="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="modal-title">Modal</h2>
+          <p class="modal-subtitle" id="modal-subtitle" hidden></p>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close-btn" aria-label="Close dialog">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Ordered Classic Scripts (works over both file:// and http:// with zero CORS errors) -->
+  <script src="data/demoData.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/components/ui.js"></script>
+  <script src="js/components/charts.js"></script>
+  <script src="js/components/feedback.js"></script>
+  <script src="js/views/overview.js"></script>
+  <script src="js/views/newsGenie.js"></script>
+  <script src="js/views/assistant.js"></script>
+  <script src="js/views/trends.js"></script>
+  <script src="js/views/updates.js"></script>
+  <script src="js/views/feed.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
